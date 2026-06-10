@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المينيو – عدلي جوس بار</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🥤</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-ar">عدلي</span>
+        <span class="nav-logo-sub en-text">JUICE BAR</span>
+      </div>
+    </a>
+    <ul id="nav-links">
+      <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+      <li><a href="menu.html" class="nav-link active">المينيو</a></li>
+      <li><a href="about.html" class="nav-link">عن عدلي</a></li>
+      <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+    </ul>
+    <button id="menu-toggle" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <section class="menu-hero">
+    <div class="menu-hero-leaf menu-hero-leaf--right">🍃</div>
+    <div class="menu-hero-leaf menu-hero-leaf--left">🌿</div>
+    <div class="menu-hero-inner">
+      <nav class="breadcrumb" aria-label="التنقل">
+        <a href="index.html">الرئيسية</a>
+        <span>›</span>
+        <span>المينيو</span>
+      </nav>
+      <h1 class="menu-hero-title">
+        المينيو
+        <span class="menu-hero-underline"></span>
+      </h1>
+      <p class="menu-hero-sub">طازج يومياً — من أرض مصر لكوبك مباشرةً</p>
+    </div>
+  </section>
+
+  <!-- CATEGORY FILTER TABS -->
+  <div class="filter-bar-wrapper">
+    <div class="filter-bar" id="filter-bar" role="tablist" aria-label="تصنيف العصائر">
+      <button class="filter-tab active" data-cat="الكل" role="tab" aria-selected="true">الكل</button>
+      <button class="filter-tab" data-cat="عصائر طازجة" role="tab" aria-selected="false">🍊 عصائر طازجة</button>
+      <button class="filter-tab" data-cat="سموذي" role="tab" aria-selected="false">🥭 سموذي</button>
+      <button class="filter-tab" data-cat="ميلك شيك" role="tab" aria-selected="false">🥛 ميلك شيك</button>
+      <button class="filter-tab" data-cat="مزيج خاص" role="tab" aria-selected="false">✨ مزيج خاص</button>
+    </div>
+  </div>
+
+  <!-- JUICE GRID -->
+  <main class="container">
+    <div class="juice-grid" id="juice-grid" aria-live="polite"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-emoji">🥤</div>
+      <p class="empty-text">لا توجد عناصر في هذا التصنيف</p>
+      <button class="btn-primary" id="empty-reset">عرض الكل</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-logo-col">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🥤</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-ar">عدلي</span>
+            <span class="nav-logo-sub en-text">JUICE BAR</span>
+          </div>
+        </a>
+        <p class="footer-tagline">طازج يومياً من أفضل مزارع مصر، بأيدي عدلي وأولاده منذ ١٩٨٥.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="menu.html">المينيو</a></li>
+          <li><a href="about.html">عن عدلي</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="واتساب">💬</a>
+          <a href="#" class="social-icon" aria-label="انستجرام">📸</a>
+          <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ٢٠٢٥ عدلي جوس بار — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- MODAL TEMPLATE -->
+  <template id="juice-modal-tpl">
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name-ar">
+      <div class="modal-card" id="juice-modal-card">
+        <button class="modal-close" id="modal-close-btn" aria-label="إغلاق">✕</button>
+
+        <div class="modal-gif-area" id="modal-gif-area"></div>
+
+        <div class="modal-body">
+          <div class="modal-header-row">
+            <div>
+              <h2 id="modal-name-ar" class="modal-name-ar"></h2>
+              <p id="modal-name-en" class="modal-name-en en-text"></p>
+            </div>
+            <div class="modal-price-badge" id="modal-price"></div>
+          </div>
+
+          <p id="modal-tagline" class="modal-tagline"></p>
+
+          <div class="modal-section">
+            <p class="modal-section-label">المكونات</p>
+            <div id="modal-ingredients" class="modal-ingredients"></div>
+          </div>
+
+          <div class="modal-section">
+            <p id="modal-description" class="modal-description"></p>
+          </div>
+
+          <div class="modal-nutrition" id="modal-nutrition">
+            <div class="nutrition-item">
+              <span class="nutrition-icon">🔥</span>
+              <span class="nutrition-label">سعرات حرارية منخفضة</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-icon">💊</span>
+              <span class="nutrition-label">غني بالفيتامينات</span>
+            </div>
+            <div class="nutrition-item">
+              <span class="nutrition-icon">💪</span>
+              <span class="nutrition-label">طاقة طبيعية</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <a id="modal-whatsapp" href="#" class="btn-order" target="_blank" rel="noopener">
+              <span>💬</span> اطلب على واتساب
+            </a>
+            <a id="modal-maps" href="https://maps.google.com/?q=Cairo+Juice+Bar" target="_blank" rel="noopener" class="btn-location">
+              📍 شوف على الخريطة
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- JUICE CARD TEMPLATE -->
+  <template id="juice-card-tpl">
+    <article class="juice-card" data-reveal>
+      <div class="card-top">
+        <div class="card-emoji"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name-ar"></h3>
+        <p class="card-name-en en-text"></p>
+        <p class="card-tagline"></p>
+        <div class="card-footer">
+          <span class="card-price"></span>
+          <button class="card-detail-btn btn-primary">التفاصيل</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
