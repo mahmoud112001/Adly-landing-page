@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اتصل بنا – عدلي جوس بار</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🥤</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-ar">عدلي</span>
+        <span class="nav-logo-sub en-text">JUICE BAR</span>
+      </div>
+    </a>
+    <ul id="nav-links">
+      <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+      <li><a href="menu.html" class="nav-link">المينيو</a></li>
+      <li><a href="about.html" class="nav-link">عن عدلي</a></li>
+      <li><a href="contact.html" class="nav-link active">اتصل بنا</a></li>
+    </ul>
+    <button id="menu-toggle" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ① HERO -->
+  <section class="contact-hero">
+    <div class="contact-hero-inner">
+      <h1 class="contact-hero-title">تواصل معنا</h1>
+      <p class="contact-hero-sub">إحنا دايمًا هنا — اتصل، واتساب، أو تعالى بنفسك 🍊</p>
+    </div>
+  </section>
+
+  <!-- ② INFO CARDS -->
+  <section class="contact-info-section">
+    <div class="info-cards-grid">
+
+      <!-- Card 1: اتصل بينا -->
+      <div class="info-card" data-reveal data-delay="0ms">
+        <div class="info-card-icon">📞</div>
+        <h2 class="info-card-title">اتصل بينا</h2>
+
+        <a href="https://wa.me/" class="info-row" target="_blank" rel="noopener" aria-label="واتساب">
+          <span class="info-row-icon">💬</span>
+          <span class="info-row-text">واتساب: 01001234567</span>
+        </a>
+
+        <a href="tel:+" class="info-row" aria-label="تليفون">
+          <span class="info-row-icon">📱</span>
+          <span class="info-row-text">01001234567</span>
+        </a>
+
+        <a href="https://instagram.com/adly.juice" class="info-row" target="_blank" rel="noopener" aria-label="انستجرام">
+          <span class="info-row-icon">📸</span>
+          <span class="info-row-text">@adly.juice</span>
+        </a>
+      </div>
+
+      <!-- Card 2: مواعيد العمل -->
+      <div class="info-card" data-reveal data-delay="100ms">
+        <div class="info-card-icon">🕐</div>
+        <h2 class="info-card-title">مواعيد العمل</h2>
+
+        <div class="hours-row">
+          <span class="hours-day">السبت – الخميس</span>
+          <span class="hours-time">9:00 ص – 11:00 م</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">الجمعة</span>
+          <span class="hours-time">1:00 م – 11:00 م</span>
+        </div>
+
+        <span class="fresh-badge">دايمًا طازج وجاهز ✅</span>
+      </div>
+
+      <!-- Card 3: موقعنا -->
+      <div class="info-card" data-reveal data-delay="200ms">
+        <div class="info-card-icon">📍</div>
+        <h2 class="info-card-title">موقعنا</h2>
+
+        <div class="info-row">
+          <span class="info-row-icon">🏙️</span>
+          <span class="info-row-text">وسط البلد، القاهرة</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-row-icon">🗺️</span>
+          <span class="info-row-text">قريب من ميدان طلعت حرب</span>
+        </div>
+
+        <button class="btn-map-scroll" id="btn-scroll-to-map">
+          📍 شوف على الخريطة
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ③ LEAFLET MAP -->
+  <section class="map-section" id="map-section">
+    <div class="map-container-wrapper">
+      <div class="section-header" data-reveal>
+        <span class="section-label">الموقع</span>
+        <h2 class="section-title">هتلاقينا <span>هنا</span></h2>
+      </div>
+
+      <div id="leaflet-map" data-reveal></div>
+
+      <div class="map-actions" data-reveal>
+        <a
+          href="https://maps.google.com/?q=30.0444,31.2357"
+          target="_blank"
+          rel="noopener"
+          class="btn-google-maps"
+          aria-label="فتح في خرائط جوجل"
+        >
+          🗺️ فتح في خرائط جوجل
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ CONTACT FORM -->
+  <section class="form-section">
+    <div class="form-wrapper">
+
+      <div class="section-header" data-reveal>
+        <span class="section-label">ابعت رسالة</span>
+        <h2 class="section-title">عايز <span>تتواصل</span> معانا؟</h2>
+      </div>
+
+      <!-- form -->
+      <form
+        id="contact-form-el"
+        class="contact-form"
+        novalidate
+        data-reveal
+        aria-label="فورم التواصل"
+      >
+
+        <!-- الاسم -->
+        <div class="form-group">
+          <label class="form-label" for="field-name">
+            <span class="required-star">*</span> الاسم
+          </label>
+          <input
+            type="text"
+            id="field-name"
+            class="form-input"
+            placeholder="اسمك الكريم"
+            autocomplete="name"
+            required
+          />
+          <span class="field-error" id="field-name-error" role="alert"></span>
+        </div>
+
+        <!-- رقم التليفون -->
+        <div class="form-group">
+          <label class="form-label" for="field-phone">
+            <span class="required-star">*</span> رقم التليفون
+          </label>
+          <input
+            type="tel"
+            id="field-phone"
+            class="form-input"
+            placeholder="01xxxxxxxxx"
+            autocomplete="tel"
+            inputmode="numeric"
+            required
+          />
+          <span class="field-error" id="field-phone-error" role="alert"></span>
+        </div>
+
+        <!-- نوع الطلب -->
+        <div class="form-group">
+          <label class="form-label" for="field-type">
+            <span class="required-star">*</span> نوع الطلب
+          </label>
+          <select id="field-type" class="form-select" required>
+            <option value="" disabled selected>اختار نوع الطلب</option>
+            <option value="طلب عصير">طلب عصير</option>
+            <option value="حجز كمية">حجز كمية</option>
+            <option value="استفسار عام">استفسار عام</option>
+            <option value="شكوى أو اقتراح">شكوى أو اقتراح</option>
+            <option value="تعاون تجاري">تعاون تجاري</option>
+          </select>
+          <span class="field-error" id="field-type-error" role="alert"></span>
+        </div>
+
+        <!-- رسالتك -->
+        <div class="form-group">
+          <label class="form-label" for="field-message">
+            <span class="required-star">*</span> رسالتك
+          </label>
+          <textarea
+            id="field-message"
+            class="form-textarea"
+            placeholder="اكتب رسالتك هنا…"
+            required
+          ></textarea>
+          <span class="field-error" id="field-message-error" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">
+          <span>💬</span> إبعت على واتساب
+        </button>
+
+      </form>
+
+      <!-- success state -->
+      <div class="form-success" id="form-success" role="status" aria-live="polite">
+        <div class="success-checkmark">✅</div>
+        <h3 class="success-title">تم إرسال رسالتك!</h3>
+        <p class="success-text">
+          انت اتحوّلت لواتساب — عدلي هيرد عليك في أقرب وقت 🍊
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-logo-col">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🥤</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-ar">عدلي</span>
+            <span class="nav-logo-sub en-text">JUICE BAR</span>
+          </div>
+        </a>
+        <p class="footer-tagline">طازج يومياً من أفضل مزارع مصر، بأيدي عدلي وأولاده منذ ٢٠١٠.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="menu.html">المينيو</a></li>
+          <li><a href="about.html">عن عدلي</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <div class="social-icons">
+          <a href="https://wa.me/201001234567" class="social-icon" aria-label="واتساب" target="_blank" rel="noopener">💬</a>
+          <a href="#" class="social-icon" aria-label="انستجرام">📸</a>
+          <a href="#" class="social-icon" aria-label="فيسبوك">📘</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ٢٠٢٥ عدلي جوس بار — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Leaflet JS — must load before contact.js -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
