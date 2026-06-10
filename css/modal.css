@@ -1,0 +1,359 @@
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: overlayIn 0.2s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-overlay.closing {
+  animation: overlayOut 0.22s ease both;
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── MODAL CARD ── */
+.modal-card {
+  width: min(600px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.32s cubic-bezier(0.34, 1.46, 0.64, 1) both;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--light-2) transparent;
+}
+
+.modal-card::-webkit-scrollbar { width: 4px; }
+.modal-card::-webkit-scrollbar-track { background: transparent; }
+.modal-card::-webkit-scrollbar-thumb { background: var(--light-2); border-radius: 4px; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+.modal-overlay.closing .modal-card {
+  animation: slideDown 0.2s ease both;
+}
+
+@keyframes slideDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(30px); }
+}
+
+/* ── GIF / EMOJI AREA ── */
+.modal-gif-area {
+  height: 220px;
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.modal-gif-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px 24px 0 0;
+}
+
+/* ── MODAL BODY ── */
+.modal-body {
+  padding: 1.8rem 2rem 2rem;
+}
+
+/* ── CLOSE BUTTON ── */
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  /* RTL: "left" puts it on the left side visually = top-start; spec says top-right,
+     which in RTL document means top-left physically. We use inset-inline-start for
+     the correct semantic side in RTL. */
+  inset-inline-start: 1rem;
+  width: 36px;
+  height: 36px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background: var(--orange);
+  transform: rotate(90deg);
+}
+
+/* ── HEADER ROW ── */
+.modal-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-name-ar {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.2;
+}
+
+.modal-name-en {
+  font-size: 0.82rem;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.modal-price-badge {
+  background: var(--orange);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(232,98,10,0.35);
+  flex-shrink: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ── TAGLINE ── */
+.modal-tagline {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+/* ── SECTIONS ── */
+.modal-section {
+  margin-bottom: 1.1rem;
+}
+
+.modal-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #bbb;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.55rem;
+}
+
+/* ── INGREDIENTS ── */
+.modal-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.ingredient-pill {
+  background: #e8f5ec;
+  color: var(--green-dark);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(26,122,58,0.12);
+}
+
+/* ── DESCRIPTION ── */
+.modal-description {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+/* ── NUTRITION ROW ── */
+.modal-nutrition {
+  display: flex;
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--light-2);
+  margin-bottom: 1.4rem;
+}
+
+.nutrition-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0.75rem 0.5rem;
+  background: var(--light);
+  font-size: 0.75rem;
+  color: #777;
+  font-weight: 600;
+  text-align: center;
+  border-left: 1px solid var(--light-2);
+}
+
+.nutrition-item:last-child { border-left: none; }
+
+.nutrition-icon { font-size: 1.3rem; }
+
+/* ── ACTIONS ── */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-order {
+  flex: 1;
+  background: #25D366;
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-order:hover {
+  background: #20bd5a;
+  transform: translateY(-1px);
+}
+
+.btn-location {
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 2px solid var(--light-2);
+  background: transparent;
+  color: var(--dark);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s, background 0.2s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-location:hover {
+  border-color: var(--green);
+  background: var(--light-2);
+}
+
+/* ── DARK MODE ── */
+@media (prefers-color-scheme: dark) {
+  .modal-card {
+    background: #1e1e1e;
+    color: #f0f0f0;
+  }
+
+  .modal-name-ar { color: #f0f0f0; }
+  .modal-description { color: #aaa; }
+
+  .ingredient-pill {
+    background: rgba(26,122,58,0.25);
+    color: #7dcc96;
+    border-color: rgba(26,122,58,0.3);
+  }
+
+  .nutrition-item {
+    background: #2a2a2a;
+    color: #999;
+    border-color: #333;
+  }
+
+  .modal-nutrition { border-color: #333; }
+
+  .btn-location {
+    border-color: #444;
+    color: #ddd;
+    background: transparent;
+  }
+
+  .btn-location:hover {
+    border-color: var(--green-light);
+    background: #2a2a2a;
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.15);
+  }
+}
+
+/* ── MOBILE BOTTOM SHEET ── */
+@media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 24px 24px 0 0;
+    animation: sheetUp 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  @keyframes sheetUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  .modal-overlay.closing .modal-card {
+    animation: sheetDown 0.22s ease both;
+  }
+
+  @keyframes sheetDown {
+    from { transform: translateY(0); }
+    to   { transform: translateY(100%); }
+  }
+
+  .modal-gif-area { height: 180px; }
+
+  .modal-body {
+    padding: 1.4rem 1.4rem 2rem;
+  }
+
+  .modal-name-ar { font-size: 1.4rem; }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+}
