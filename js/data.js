@@ -1,0 +1,122 @@
+const JUICES = [
+  {
+    id: "orange",
+    name_ar: "برتقال طازج",
+    name_en: "Fresh Orange",
+    price_egp: 35,
+    tagline: "الكلاسيكي الأصيل",
+    category: "عصائر طازجة",
+    color: "#f5a623",
+    ingredients: ["برتقال", "ليمون", "نعناع"],
+    gif_placeholder: "🍊",
+    description_ar: "عصير برتقال طازج معصور لحظياً، غني بالفيتامينات والطعم الأصيل"
+  },
+  {
+    id: "mango",
+    name_ar: "مانجو كريمي",
+    name_en: "Creamy Mango",
+    price_egp: 55,
+    tagline: "ملك الفاكهة",
+    category: "سموذي",
+    color: "#f0a500",
+    ingredients: ["مانجو", "لبن", "عسل", "قشطة"],
+    gif_placeholder: "🥭",
+    description_ar: "مانجو مصرية ناضجة مع قشطة طبيعية في مزيج كريمي لا يُقاوم"
+  },
+  {
+    id: "strawberry",
+    name_ar: "فراولة فريش",
+    name_en: "Fresh Strawberry",
+    price_egp: 45,
+    tagline: "حمرة وحلاوة",
+    category: "عصائر طازجة",
+    color: "#e8062d",
+    ingredients: ["فراولة", "سكر", "ليمون"],
+    gif_placeholder: "🍓",
+    description_ar: "فراولة طازجة محلية معصورة مع لمسة ليمون تعطي توازن مثالي"
+  },
+  {
+    id: "avocado",
+    name_ar: "أفوكادو بالحليب",
+    name_en: "Avocado Milk",
+    price_egp: 65,
+    tagline: "كريمي ومغذي",
+    category: "ميلك شيك",
+    color: "#4a7c59",
+    ingredients: ["أفوكادو", "حليب", "عسل", "قرفة"],
+    gif_placeholder: "🥑",
+    description_ar: "أفوكادو طازج مع حليب بلدي وعسل نحل طبيعي"
+  },
+  {
+    id: "sugarcane",
+    name_ar: "عصير قصب",
+    name_en: "Sugarcane",
+    price_egp: 25,
+    tagline: "أصل المشروبات",
+    category: "عصائر طازجة",
+    color: "#7cb342",
+    ingredients: ["قصب", "ليمون", "جنزبيل"],
+    gif_placeholder: "🌿",
+    description_ar: "قصب مصري أصيل معصور طازج مع ليمون وجنزبيل"
+  },
+  {
+    id: "lemon-mint",
+    name_ar: "ليمون نعناع",
+    name_en: "Lemon Mint",
+    price_egp: 30,
+    tagline: "منعش ومبرد",
+    category: "عصائر طازجة",
+    color: "#1a7a3a",
+    ingredients: ["ليمون", "نعناع", "سكر", "ماء"],
+    gif_placeholder: "🍋",
+    description_ar: "مزيج منعش من الليمون الطازج والنعناع البلدي"
+  },
+  {
+    id: "cocktail",
+    name_ar: "كوكتيل فواكه",
+    name_en: "Fruit Cocktail",
+    price_egp: 60,
+    tagline: "الكل في واحد",
+    category: "مزيج خاص",
+    color: "#e8620a",
+    ingredients: ["مانجو", "فراولة", "موز", "برتقال", "عنب"],
+    gif_placeholder: "🍹",
+    description_ar: "مزيج فريد من خمس فواكه طازجة في كوب واحد مليان بالطاقة"
+  },
+  {
+    id: "banana",
+    name_ar: "موز بالحليب",
+    name_en: "Banana Milk",
+    price_egp: 40,
+    tagline: "قوة وطاقة",
+    category: "ميلك شيك",
+    color: "#f5e642",
+    ingredients: ["موز", "حليب", "عسل", "فانيليا"],
+    gif_placeholder: "🍌",
+    description_ar: "موز ناضج مع حليب بلدي كامل الدسم وعسل طبيعي"
+  },
+  {
+    id: "peach",
+    name_ar: "خوخ طازج",
+    name_en: "Fresh Peach",
+    price_egp: 50,
+    tagline: "حلو ومنعش",
+    category: "سموذي",
+    color: "#ff9f6a",
+    ingredients: ["خوخ", "زبادي", "عسل", "قرفة"],
+    gif_placeholder: "🍑",
+    description_ar: "خوخ مصري موسمي مع زبادي طبيعي وعسل نحل أبيض"
+  },
+  {
+    id: "apple-carrot",
+    name_ar: "تفاح وجزر",
+    name_en: "Apple Carrot",
+    price_egp: 38,
+    tagline: "صحة وحيوية",
+    category: "مزيج خاص",
+    color: "#ff6b35",
+    ingredients: ["تفاح", "جزر", "زنجبيل", "ليمون"],
+    gif_placeholder: "🥕",
+    description_ar: "مزيج صحي مميز من التفاح والجزر مع زنجبيل طازج"
+  }
+];
