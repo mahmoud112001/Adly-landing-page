@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عدلي جوس بار – طازج كل يوم</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(245,166,35,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 70%, rgba(232,98,10,0.12) 0%, transparent 55%),
+        linear-gradient(160deg, var(--green-dark) 0%, var(--green) 50%, #257a45 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.04) 0%, transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(255,255,255,0.03) 0%, transparent 25%);
+    }
+
+    .hero-fruit {
+      position: absolute;
+      font-size: 3.5rem;
+      animation: floatFruit 6s ease-in-out infinite;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.55;
+    }
+
+    .hero-fruit:nth-child(1)  { top: 12%; right: 8%;  animation-delay: 0s;    font-size: 4rem; }
+    .hero-fruit:nth-child(2)  { top: 60%; right: 18%; animation-delay: 1.5s;  font-size: 2.5rem; }
+    .hero-fruit:nth-child(3)  { top: 25%; left: 5%;  animation-delay: 3s;    font-size: 3rem; }
+    .hero-fruit:nth-child(4)  { bottom: 20%; right: 35%; animation-delay: 0.8s; font-size: 2rem; }
+    .hero-fruit:nth-child(5)  { top: 75%; left: 12%; animation-delay: 2.2s;  font-size: 3.5rem; }
+    .hero-fruit:nth-child(6)  { top: 40%; right: 3%;  animation-delay: 4s;    font-size: 2.2rem; }
+
+    @keyframes floatFruit {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33%       { transform: translateY(-18px) rotate(6deg); }
+      66%       { transform: translateY(-8px) rotate(-4deg); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--yellow);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-headline {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-headline-accent {
+      color: var(--yellow);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-headline-accent::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-glass {
+      width: 260px;
+      height: 320px;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 30px 30px 60px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.3);
+      animation: glassFloat 4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-glass::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 20px;
+      height: 60px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 10px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(245,166,35,0.3), transparent 70%);
+      border-radius: 50%;
+      animation: glassFloat 4s ease-in-out infinite reverse;
+    }
+
+    @keyframes glassFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+
+    /* ── BADGES ── */
+    .badges-row {
+      background: var(--white);
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--light-2);
+    }
+
+    .badges-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--light-2), var(--white));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 16px rgba(26,122,58,0.12);
+    }
+
+    .badge-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .badge-text span {
+      font-size: 0.78rem;
+      color: #888;
+    }
+
+    /* ── BEST SELLERS ── */
+    .best-sellers {
+      background: var(--light);
+    }
+
+    .juice-strip {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--green-light) transparent;
+    }
+
+    .juice-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .juice-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .juice-strip::-webkit-scrollbar-thumb {
+      background: var(--green-light);
+      border-radius: 2px;
+    }
+
+    .juice-card {
+      flex: 0 0 240px;
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .juice-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(232,98,10,0.22);
+    }
+
+    .juice-card-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .juice-card-thumb::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(to top, var(--white), transparent);
+    }
+
+    .juice-card-body {
+      padding: 1.1rem 1.2rem 1.4rem;
+    }
+
+    .juice-card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .juice-card-tagline {
+      font-size: 0.78rem;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+
+    .juice-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .juice-card-price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .juice-card-price span {
+      font-size: 0.7rem;
+      color: #aaa;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 400;
+    }
+
+    .btn-order-card {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-order-card:hover {
+      background: var(--orange-light);
+      transform: scale(1.05);
+    }
+
+    /* ── CATEGORY EXPLORER ── */
+    .categories {
+      background: var(--light-2);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .category-tile {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--dark);
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .category-tile:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .category-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .category-tile-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .category-tile-count {
+      font-size: 0.78rem;
+      color: #999;
+    }
+
+    /* ── WHY US ── */
+    .why-us {
+      background: var(--white);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .why-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(26,122,58,0.1), rgba(26,122,58,0.04));
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .why-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .why-desc {
+      font-size: 0.88rem;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    /* ── ABOUT TEASER ── */
+    .about-teaser {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      color: var(--white);
+    }
+
+    .about-teaser-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-teaser-label {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: var(--yellow);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+    }
+
+    .about-teaser-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-teaser-body {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2rem;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-visual-blob {
+      width: 280px;
+      height: 280px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      animation: blobPulse 5s ease-in-out infinite;
+      border: 2px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    @keyframes blobPulse {
+      0%, 100% { border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%; transform: scale(1); }
+      50%       { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; transform: scale(1.04); }
+    }
+
+    .about-stat {
+      position: absolute;
+      background: rgba(255,255,255,0.95);
+      color: var(--dark);
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .about-stat strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .about-stat small {
+      font-size: 0.72rem;
+      color: #777;
+    }
+
+    .about-stat-1 { top: 10%; left: 0; }
+    .about-stat-2 { bottom: 10%; right: 0; }
+
+    /* ── RESPONSIVE HOME ── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-headline-accent::after { display: none; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { height: 280px; }
+      .hero-glass { width: 180px; height: 220px; font-size: 5rem; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .about-teaser-inner { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+    }
+
+    @media (max-width: 580px) {
+      .badges-inner { gap: 1.5rem; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🥤</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-ar">عدلي</span>
+        <span class="nav-logo-sub en-text">JUICE BAR</span>
+      </div>
+    </a>
+    <ul id="nav-links">
+      <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+      <li><a href="menu.html" class="nav-link">المينيو</a></li>
+      <li><a href="about.html" class="nav-link">عن عدلي</a></li>
+      <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+      <li><a href="https://wa.me/201001234567" class="nav-cta" target="_blank">
+        <span>📱</span> اطلب دلوقتي
+      </a></li>
+    </ul>
+    <button id="menu-toggle" aria-label="فتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-fruit">🍊</span>
+    <span class="hero-fruit">🍓</span>
+    <span class="hero-fruit">🥭</span>
+    <span class="hero-fruit">🍋</span>
+    <span class="hero-fruit">🍌</span>
+    <span class="hero-fruit">🥝</span>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">🌿 من القاهرة بكل حب</div>
+        <h1 class="hero-headline">
+          <span class="hero-headline-accent">طازج</span><br>
+          كل يوم
+        </h1>
+        <p class="hero-sub en-text">100% Natural · No Preservatives · Made Daily</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/201001234567" class="btn-primary" target="_blank">
+            🛒 اطلب الآن
+          </a>
+          <a href="menu.html" class="btn-secondary">
+            🥤 شوف المينيو
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-glass">🥤</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BADGES ROW -->
+  <div class="badges-row">
+    <div class="badges-inner">
+      <div class="badge-item" data-reveal>
+        <div class="badge-icon">🌿</div>
+        <div class="badge-text">
+          <strong>100% طبيعي</strong>
+          <span>بدون إضافات كيماوية</span>
+        </div>
+      </div>
+      <div class="badge-item" data-reveal data-delay="100ms">
+        <div class="badge-icon">🚫</div>
+        <div class="badge-text">
+          <strong>بدون حافظات</strong>
+          <span>طازج من الطبيعة ليك</span>
+        </div>
+      </div>
+      <div class="badge-item" data-reveal data-delay="200ms">
+        <div class="badge-icon">⏰</div>
+        <div class="badge-text">
+          <strong>يومياً طازج</strong>
+          <span>نبدأ الصباح بمنتجات جديدة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEST SELLERS -->
+  <section class="best-sellers">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">⭐ الأكثر طلباً</div>
+        <h2 class="section-title">البيست <span>سيلرز</span></h2>
+      </div>
+      <div class="juice-strip" id="best-sellers-strip"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORY EXPLORER -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">🍹 التصنيفات</div>
+        <h2 class="section-title">اكتشف <span>الأصناف</span></h2>
+      </div>
+      <div class="category-grid">
+        <a href="menu.html#عصائر" class="category-tile" data-reveal>
+          <div class="category-icon" style="background: rgba(245,166,35,0.12);">🍊</div>
+          <div class="category-tile-name">عصائر طازجة</div>
+          <div class="category-tile-count">4 أصناف</div>
+        </a>
+        <a href="menu.html#سموذي" class="category-tile" data-reveal data-delay="100ms">
+          <div class="category-icon" style="background: rgba(232,98,10,0.12);">🥤</div>
+          <div class="category-tile-name">سموذي</div>
+          <div class="category-tile-count">2 أصناف</div>
+        </a>
+        <a href="menu.html#ميلكشيك" class="category-tile" data-reveal data-delay="200ms">
+          <div class="category-icon" style="background: rgba(26,122,58,0.12);">🥛</div>
+          <div class="category-tile-name">ميلك شيك</div>
+          <div class="category-tile-count">2 أصناف</div>
+        </a>
+        <a href="menu.html#مزيج" class="category-tile" data-reveal data-delay="300ms">
+          <div class="category-icon" style="background: rgba(232,98,10,0.08);">✨</div>
+          <div class="category-tile-name">مزيج خاص</div>
+          <div class="category-tile-count">2 أصناف</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="section-label">💚 ليه عدلي؟</div>
+        <h2 class="section-title">احنا <span>مختلفين</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" data-reveal>
+          <div class="why-icon">🍓</div>
+          <div class="why-title">فاكهة طازجة يومياً</div>
+          <p class="why-desc">بنجيب الفاكهة كل صباح من سوق العبور عشان تاكل أطيب وأطازج</p>
+        </div>
+        <div class="why-card" data-reveal data-delay="150ms">
+          <div class="why-icon">🚫</div>
+          <div class="why-title">بدون حافظات نهائياً</div>
+          <p class="why-desc">كل اللي في كوباية صافي طبيعي — مفيش مواد حافظة، مفيش نكهات صناعية</p>
+        </div>
+        <div class="why-card" data-reveal data-delay="300ms">
+          <div class="why-icon">❤️</div>
+          <div class="why-title">مصنوع بحب في القاهرة</div>
+          <p class="why-desc">عدلي بدأ بكارت صغير وحب كبير للعصائر الطبيعية — والحكاية لسه مستمرة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="about-teaser">
+    <div class="about-teaser-inner">
+      <div data-reveal>
+        <div class="about-teaser-label">📖 حكايتنا</div>
+        <h2 class="about-teaser-title">من عربية في الشارع لـ بيست جوس بار في القاهرة</h2>
+        <p class="about-teaser-body">
+          عدلي بدأ من عربية صغيرة في شارع فيصل سنة 2009. بحب حقيقي للفاكهة الطبيعية والإصرار على الجودة، بقى عدلي الإسم اللي الناس بتوصيه لبعض. دلوقتي إحنا هنا، بنفس الروح، نقدملك أطازج عصير في القاهرة.
+        </p>
+        <a href="about.html" class="btn-secondary">اعرف أكتر عن عدلي ←</a>
+      </div>
+      <div class="about-visual" data-reveal data-delay="200ms">
+        <div class="about-visual-blob">🌿</div>
+        <div class="about-stat about-stat-1">
+          <strong>+15</strong>
+          <small>سنة خبرة</small>
+        </div>
+        <div class="about-stat about-stat-2">
+          <strong>500+</strong>
+          <small>عميل يومياً</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-logo-col">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">🥤</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-ar">عدلي</span>
+            <span class="nav-logo-sub en-text">JUICE BAR</span>
+          </div>
+        </a>
+        <p class="footer-tagline">طازج كل يوم — من القاهرة بكل حب وطاقة. بنعمل عصائر طبيعية 100% من أطيب الفاكهة.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="menu.html">المينيو</a></li>
+          <li><a href="about.html">عن عدلي</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تابعنا</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+          <a href="#" class="social-icon" aria-label="Facebook">👍</a>
+          <a href="https://wa.me/201001234567" class="social-icon" aria-label="WhatsApp" target="_blank">💬</a>
+          <a href="#" class="social-icon" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 عدلي جوس بار — كل الحقوق محفوظة · صُنع بـ❤️ في القاهرة</p>
+    </div>
+  </footer>
+
+  <!-- JUICE MODAL -->
+  <div id="juice-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name-ar">
+    <div id="modal-overlay"></div>
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">✕</button>
+      <div class="modal-emoji-area" id="modal-emoji"></div>
+      <div class="modal-meta">
+        <span class="modal-category-badge" id="modal-category"></span>
+      </div>
+      <h2 id="modal-name-ar"></h2>
+      <p id="modal-name-en" class="en-text"></p>
+      <p id="modal-tagline"></p>
+      <p id="modal-description"></p>
+      <div class="modal-price-row">
+        <span class="modal-price-label">السعر</span>
+        <span id="modal-price"></span>
+      </div>
+      <p class="ingredients-title">المكونات</p>
+      <div id="modal-ingredients"></div>
+      <div class="modal-actions">
+        <a id="modal-whatsapp" href="#" class="btn-order" target="_blank">
+          💬 اطلب على واتساب
+        </a>
+        <button class="btn-location" onclick="closeModal()">
+          📍 الفروع
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function renderBestSellers() {
+      const bestIds = ["orange", "mango", "strawberry", "lemon-mint"];
+      const strip = document.getElementById("best-sellers-strip");
+      const delays = ["0ms", "100ms", "200ms", "300ms"];
+
+      bestIds.forEach((id, i) => {
+        const juice = findJuiceById(id);
+        if (!juice) return;
+        const card = document.createElement("div");
+        card.className = "juice-card";
+        card.setAttribute("data-reveal", "");
+        card.setAttribute("data-delay", delays[i]);
+        card.innerHTML = `
+          <div class="juice-card-thumb" style="background: ${juice.color}22;">
+            ${juice.gif_placeholder}
+          </div>
+          <div class="juice-card-body">
+            <div class="juice-card-name">${juice.name_ar}</div>
+            <div class="juice-card-tagline">${juice.tagline}</div>
+            <div class="juice-card-footer">
+              <div class="juice-card-price">${juice.price_egp} <span>جنيه</span></div>
+              <button class="btn-order-card" onclick="openJuiceModal('${juice.id}')">اطلب</button>
+            </div>
+          </div>
+        `;
+        strip.appendChild(card);
+      });
+
+      initScrollReveal();
+    }
+
+    renderBestSellers();
+  </script>
+</body>
+</html>
